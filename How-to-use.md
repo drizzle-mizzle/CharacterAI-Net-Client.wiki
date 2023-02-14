@@ -35,7 +35,7 @@ private async Task MainAsync()
     await Task.Delay(-1);
 }
 ```
-## How to get character id
+## Getting character id
 - Using browser
    - Open the chat with a character you need
    - In address bar locate and copy the text following by `/chat?char=...`
