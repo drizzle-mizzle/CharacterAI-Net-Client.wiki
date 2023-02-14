@@ -1,4 +1,3 @@
-# Setting up
 1. Create [CharacterAI](https://beta.character.ai/) account if you don't have one.
 2. Sign in, open DevTools (`<Ctrl+Shift+J>` in Chrome), find `Network` page and go to the `Fetch/XHR` section.
 
