@@ -12,10 +12,10 @@
 
    ![image](https://user-images.githubusercontent.com/55811932/208904455-8331a2d5-5160-448e-9464-77fb62d410b7.png)
 
-6. Install `Newtonsoft.Json` NuGet package.
-7. [Download .dll library](https://github.com/drizzle-mizzle/CharacterAI.Net/releases/latest).
-8. Add it to your project:
+6. [Download .dll library](https://github.com/drizzle-mizzle/CharacterAI.Net/releases/latest).
+7. Add it to your project:
    * Right-click on your project in Visual Studio's Solution Explorer
    * Click `Add Reference`
    * Click `Browse`
    * Locate and select `CharacterAI.dll`
+8. Install `Newtonsoft.Json` NuGet package.
