@@ -9,6 +9,9 @@ private async Task MainAsync()
     string token = "_YOUR_AUTH_TOKEN_";
     var integration = new Integration(token);
 
+    // Launch Puppeteer Chrome
+    await integration.LaunchChromeAsync();
+
     // Quick setup
     var setupResult = await integration.SetupAsync(characterId: "_YOUR_CHARACTER_ID_", startWithNewChat: true);
 
