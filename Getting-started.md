@@ -1,3 +1,4 @@
+0. If you need to run it on **Linux**, first you'll need to install [Puppeteer dependencies](https://github.com/puppeteer/puppeteer/blob/main/docs/troubleshooting.md#chrome-headless-doesnt-launch-on-unix)
 1. Create [CharacterAI](https://beta.character.ai/) account if you don't have one.
 2. Sign in, open DevTools (`<Ctrl+Shift+J>` in Chrome), find `Network` page and go to the `Fetch/XHR` section.
 
