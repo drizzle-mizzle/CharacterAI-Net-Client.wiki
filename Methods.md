@@ -6,7 +6,7 @@ Sends message to a character.
 Returns `CharacterResponse`.
 
 ### Parameters:
-- **characterId* - as it says
+- **characterId** - as it says
 - **message** _(optional)_ - text message
 - **imagePath** _(optional)_ - relative path to an uploaded image (see `UploadImageAsync()`).
 - **historyId** _(optional)_ - if provided, sends message to certain chat, either to the first added in `Chats`.
