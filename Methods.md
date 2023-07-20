@@ -1,18 +1,4 @@
-# SetupAsync
-Performs `GetInfoAsync()` and `GetLastChatAsync()` (or `CreateNewChatAsync()` if `startWithNewChat` is `true`).
-
-Automatically adds new chat to `Chats` list and fills `CurrentCharacter` info.
-
-Returns `SetupResult`.
-
-### Parameters:
-- **characterId** _(optional)_ - if provided, setups a certain character, either re-setups current character.
-- **startWithNewChat** _(optional)_ - if `true`, creates new chat instead of searching for the last one.
-
-# Reset
-Short version of `SetupAsync()` for a current character. Forgets all `Chats`, performs `CreateNewChatAsync()` and adds new chat to the `Chats` list. 
-
-Returns `SetupResult`.
+(kinda outdated, and I'm too lazy to rewrite it now)
 
 # CallCharacterAsync
 Sends message to a character.
