@@ -1,4 +1,4 @@
-(kinda outdated, and I'm too lazy to rewrite it now)
+(kinda outdated, but I'm too lazy to rewrite it now)
 
 # CallCharacterAsync
 Sends message to a character.
@@ -6,22 +6,12 @@ Sends message to a character.
 Returns `CharacterResponse`.
 
 ### Parameters:
+- **characterId* - as it says
 - **message** _(optional)_ - text message
 - **imagePath** _(optional)_ - relative path to an uploaded image (see `UploadImageAsync()`).
 - **historyId** _(optional)_ - if provided, sends message to certain chat, either to the first added in `Chats`.
-- **parentMsgId** _(optional)_ - id of the last user message. Used to perform "swipe" - generate new reply on for the same message. You can get it from `CharacterResponse.LastUserMsgId`. If provided, `message`, `imagePath` and `primaryMsgId` will be ignored.
-- **primaryMsgId** _(optional)_ - id of the message you want to reply on (unneeded if no "swipe" was performed).
-
-### Code example:
-```c#
-// Send message
-var characterResponse = integration.CallCharacterAsync("hey"); // => "Hello!"
-// Fetch another reply
-var anotherCharacterResponse = integration.CallCharacterAsync(parentMsgId: characterReply.LastUserMsgId); // => "Hola!"
-// Respond on the second reply
-var primaryMsg = anotherCharacterResponse.Replies.First();
-var newCharacterResponse = integration.CallCharacterAsync("Amigo!", primaryMsgId: primaryMsg.Id);
-```
+- **parentMsgUuid** _(optional)_ - id of the last user message. Used to perform "swipe" - generate new reply on for the same message. You can get it from `CharacterResponse.LastUserMsgId`. If provided, `message`, `imagePath` and `primaryMsgId` will be ignored.
+- **primaryMsgUuid** _(optional)_ - id of the message you want to reply on (unneeded if no "swipe" was performed).
 
 # GetInfoAsync
 Gets all info about a character.
