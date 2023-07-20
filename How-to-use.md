@@ -1,6 +1,6 @@
 ## Connecting to CharacterAI
 
-```c#
+```cs
 string token = "_YOUR_AUTH_TOKEN_";
 var client = new CharacterAIClient(token);
 
@@ -68,7 +68,7 @@ var actuallyNewCharacterResponse = await client.CallCharacterAsync(
     ![image](https://user-images.githubusercontent.com/55811932/208032897-71a459f4-4db3-47b0-a042-d772a3f0c01b.png)
 
 - Using SearchAsync
-```c#
+```cs
 var searchResponse = await client.SearchAsync("Luka");
 
 if (!searchResponse.IsSuccessful || searchResponse.IsEmpty)
