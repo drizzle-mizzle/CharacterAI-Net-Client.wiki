@@ -1,42 +1,64 @@
 ## Connecting to CharacterAI
 
 ```c#
-static void Main(string[] args)
-    => new Program().MainAsync().GetAwaiter().GetResult();
+string token = "_YOUR_AUTH_TOKEN_";
+var client = new CharacterAIClient(token);
 
-private async Task MainAsync()
+// Launch Puppeteer headless browser
+await client.LaunchBrowserAsync(killDuplicates: true);
+
+// Highly recommend to do this
+AppDomain.CurrentDomain.ProcessExit += (s, args) => client.KillBrowser();
+
+// Send message to a character
+string characterId = "_CHARACTER_ID_";
+var character = await client.GetInfoAsync(characterId);
+var historyId = await client.CreateNewChatAsync(characterId);
+
+if (historyId is null)
 {
-    string token = "_YOUR_AUTH_TOKEN_";
-    var integration = new Integration(token);
-
-    // Launch Puppeteer Chrome
-    await integration.LaunchChromeAsync();
-
-    // Quick setup
-    var setupResult = await integration.SetupAsync(characterId: "_YOUR_CHARACTER_ID_", startWithNewChat: true);
-
-    if (!setupResult.IsSuccessful)
-    {
-        // handle error
-        Console.WriteLine(setupResult.ErrorReason);
-        return;
-    }
-
-    // Sending message
-    var characterResponse = await integration.CallCharacterAsync(message: "Hello!");
-
-    if (!characterResponse.IsSuccessful)
-    {
-        // handle error
-        Console.WriteLine(characterResponse.ErrorReason);
-        return;
-    }
-
-    string reply = characterResponse.Replies.First().Text;
-    Console.WriteLine(reply); // => "Hey!"
-
-    await Task.Delay(-1);
+    return;
 }
+
+var characterResponse = await client.CallCharacterAsync(
+    characterId: character.Id,
+    characterTgt: character.Tgt,
+    historyId: historyId,
+    message: "Hello!"
+    imagePath: // not working now
+);
+
+if (!characterResponse.IsSuccessful)
+{
+    Console.WriteLine(characterResponse.ErrorReason);
+    return;
+}
+
+string message = characterResponse.Response.Text; // => "Hey!"
+string userMessageUuid = characterResponse.Response!.LastUserMsgUuId // needed to perform "swipe" based on your last message
+
+// Swipe
+var newCharacterResponse = await client.CallCharacterAsync(
+    characterId: character.Id,
+    characterTgt: character.Tgt,
+    historyId: historyId,
+    parentMsgUuid: userMessageUuid // (!)
+    imagePath: // not working now
+);
+
+string message = newCharacterResponse.Response.Text; // => "Holla!" second variation of character response
+string userMessageUuid = newCharacterResponse.Response!.LastUserMsgUuId
+string characterMessageUuid = newCharacterResponse.Response.UuId // needed to specify the message you're reffering to after "swipe"; not needed if no swipe was performed
+
+// Respond on a message
+var actuallyNewCharacterResponse = await client.CallCharacterAsync(
+    characterId: character.Id,
+    characterTgt: character.Tgt,
+    historyId: historyId,
+    primaryMsgUuId: characterMessageUuid // (!)
+    imagePath: // not working now
+);
+
 ```
 ## Getting character id
 - Using browser
@@ -47,12 +69,10 @@ private async Task MainAsync()
 
 - Using SearchAsync
 ```c#
-var searchResponse = await integration.SearchAsync("Luka");
+var searchResponse = await client.SearchAsync("Luka");
 
 if (!searchResponse.IsSuccessful || searchResponse.IsEmpty)
 {
-    // handle problem
-    Console.WriteLine(searchResponse.ErrorReason);
     return;
 }
 
