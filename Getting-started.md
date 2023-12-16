@@ -7,5 +7,5 @@
    * Click `Add Reference`
    * Click `Browse`
    * Locate and select `CharacterAI.dll`
-5. Install `Newtonsoft.Json` NuGet package.
+5. Install `Newtonsoft.Json`, `PuppeteerSharp` and `PuppeteerExtraSharp` NuGet packages.
 6. Read [How to use](https://github.com/drizzle-mizzle/CharacterAI.Net-API-Wrapper/wiki/How-to-use)
