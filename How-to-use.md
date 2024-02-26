@@ -23,7 +23,14 @@ var client = await new CaiClient().ConnectAsync();
 AppDomain.CurrentDomain.ProcessExit += (_, _) => client .Dispose();
 
 // Get info about character
-var character = await client.GetInfoAsync(characterId, token);
+var getInfoResponse = await client.GetInfoAsync(characterId, token);
+if (!getInfoResponse.IsSuccessful)
+{
+    Console.WriteLine(getInfoResponse.ErrorReason);
+    return;
+}
+
+var character = getInfoResponse.Character;
 
 // Find the last chat
 var historyId = await client.GetLastChatAsync(characterId, token);
