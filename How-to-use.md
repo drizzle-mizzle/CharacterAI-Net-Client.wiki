@@ -58,7 +58,7 @@ var newCharacterResponse = await client.CallCharacterAsync(
     characterId: character.Id,
     characterTgt: character.Tgt,
     historyId: historyId,
-    parentMsgUuid: userMessageUuid // (!)
+    parentMsgUuId: userMessageUuid // (!)
 );
 
 string message = newCharacterResponse.CharacterMessage.Text; // => "Holla!" second variation of character response
