@@ -20,7 +20,7 @@ string characterId = "_CHARACTER_ID_";
 
 // Initialize client
 var client = await new CaiClient().ConnectAsync();
-AppDomain.CurrentDomain.ProcessExit += (_, _) => client .Dispose();
+AppDomain.CurrentDomain.ProcessExit += (_, _) => client.Dispose();
 
 // Get info about character
 var getInfoResponse = await client.GetInfoAsync(characterId, token);
