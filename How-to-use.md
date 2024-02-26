@@ -26,13 +26,9 @@ var getInfoResponse = await client.GetInfoAsync(characterId, token);
 if (!getInfoResponse.IsSuccessful)
 {
     Console.WriteLine(getInfoResponse.ErrorReason);
-    return;
 }
 
 var character = getInfoResponse.Character;
-
-// Find the last chat
-var historyId = await client.GetLastChatAsync(characterId, token);
 
 // Create a new chat
 var historyId = await client.CreateNewChatAsync(characterId, token);
@@ -47,30 +43,29 @@ var characterResponse = await client.CallCharacterAsync(
 if (!characterResponse.IsSuccessful)
 {
     Console.WriteLine(characterResponse.ErrorReason);
-    return;
 }
 
-string message = characterResponse.CharacterMessage.Text; // => "Hey!"
-string userMessageUuid = characterResponse.LastUserMsgUuId; // needed to perform "swipe" based on your last message
+string message1 = characterResponse.CharacterMessage.Text; // => "Hey!"
+string userMessageUuId1 = characterResponse.LastUserMsgUuId; // needed to perform "swipe" based on your last message
 
 // Swipe
 var newCharacterResponse = await client.CallCharacterAsync(
     characterId: character.Id,
     characterTgt: character.Tgt,
     historyId: historyId,
-    parentMsgUuId: userMessageUuid // (!)
+    parentMsgUuId: userMessageUuId1 // (!)
 );
 
-string message = newCharacterResponse.CharacterMessage.Text; // => "Holla!" second variation of character response
-string userMessageUuid = newCharacterResponse.LastUserMsgUuId;
-string characterMessageUuid = newCharacterResponse.CharacterMessage.UuId // needed to specify the message you're reffering to after "swipe"; not needed if no swipe was performed
+string message2 = newCharacterResponse.CharacterMessage.Text; // => "Holla!" second variation of character response
+string userMessageUuid2 = newCharacterResponse.LastUserMsgUuId;
+string characterMessageUuId2 = newCharacterResponse.CharacterMessage.UuId; // needed to specify the message you're reffering to after "swipe"; not needed if no swipe was performed
 
 // Respond on a message
 var actuallyNewCharacterResponse = await client.CallCharacterAsync(
     characterId: character.Id,
     characterTgt: character.Tgt,
     historyId: historyId,
-    primaryMsgUuId: characterMessageUuid // (!)
+    primaryMsgUuId: characterMessageUuId2 // (!)
 );
 
 ```
